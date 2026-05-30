@@ -68,15 +68,17 @@ function checkFormats(body) {
     }
   }
 
+  const nameRegex = /^\p{L}{2,}$/u;
+
   if (body.lastName !== undefined) {
-    if (body.lastName.length < 2) {
-      formatErrors.push("Last name must be a string with at least 2 characters");
+    if (typeof body.lastName !== "string" || !nameRegex.test(body.lastName)) {
+      formatErrors.push("Last name must contain only letters and be at least 2 characters long");
     }
   }
 
   if (body.firstName !== undefined) {
-    if (body.firstName.length < 2) {
-      formatErrors.push("First name must be a string with at least 2 characters");
+    if (typeof body.firstName !== "string" || !nameRegex.test(body.firstName)) {
+      formatErrors.push("First name must contain only letters and be at least 2 characters long");
     }
   }
 
