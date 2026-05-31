@@ -6,7 +6,11 @@ class FighterRepository extends BaseRepository {
   }
 
   getFighterByName(name) {
-    return this.getOne({name})
+    if (!name) return null;
+
+    return this.getOne((fighter) => {
+      return fighter.name && fighter.name.toLowerCase() === name.toLowerCase();
+    });
   }
 
   getFighterById(id) {

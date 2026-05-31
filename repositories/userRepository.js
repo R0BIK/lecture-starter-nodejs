@@ -10,7 +10,11 @@ class UserRepository extends BaseRepository {
   }
 
   getUserByEmail(email) {
-    return this.getOne({email})
+    if (!email) return null;
+
+    return this.getOne((user) => {
+      return user.email && user.email.toLowerCase() === email.toLowerCase();
+    })
   }
 
   getUserByPhone(phone) {

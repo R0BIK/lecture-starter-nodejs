@@ -34,6 +34,13 @@ class FighterService {
     updateFighter(id, fighter) {
         this.getFighterById(id);
 
+        if (fighter.name) {
+            const hasName = fighterRepository.getFighterByName(fighter.name);
+            if (hasName && hasName.id !== id) {
+                throw new Error("Fighter with this name already exists");
+            }
+        }
+
         return fighterRepository.update(id, fighter);
     }
 
